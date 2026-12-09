@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rebanho Dorper</title><style>body{font-family:Arial;background:#e8f5e9;padding:8px;padding-bottom:90px;margin:0} .topo{background:#2e7d32;color:#fff;padding:12px;text-align:center} .topo h1{margin:0;font-size:20px} table.resumo{width:100%;background:#fff} table.resumo td{text-align:center;padding:8px;font-size:12px;font-weight:bold;border:1px solid #ddd} table.menu{width:100%;margin-top:8px} table.menu td{background:#fff;text-align:center;padding:10px 2px;border:1px solid #ddd;font-size:12px;font-weight:bold} table.menu td.on{background:#c8e6c9} .card{background:#fff;padding:12px;margin-top:10px;border:1px solid #ccc} input,select,button,textarea{width:96%;padding:12px;margin:6px 0;border:1px solid #999;font-size:16px} button{background:#2e7d32;color:#fff;border:none;font-weight:bold} table.lista{width:100%;font-size:13px;border-collapse:collapse} table.lista th,table.lista td{border:1px solid #999;padding:5px;text-align:center} label{font-weight:bold;font-size:14px} .rodape{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:8px;border-top:2px solid #999} .rodape button{width:48%;margin:0;padding:14px;font-size:16px;float:left} .rodape button.btnSave{background:#1565c0;margin-right:2%} #aviso{background:#ffeb3b;padding:10px;text-align:center;font-weight:bold;display:none;margin-top:10px;font-size:15px} .limpa{clear:both}</style></head><body>
+<div class="topo"><h1>REBANHO DORPER</h1><small id="ultimoSave">Pronto pra usar - Android 5</small></div>
+<div id="aviso"></div>
+<table class="resumo"><tr><td>Total<br><b id="tot" style="font-size:18px">0</b></td><td>Femeas<br><b id="totF" style="font-size:18px;color:#d81b60">0</b></td><td>Machos<br><b id="totM" style="font-size:18px;color:#1565c0">0</b></td><td>PO<br><b id="totPO" style="font-size:18px">0</b></td><td>Compras<br><b id="totValor" style="font-size:12px">R$ 0</b></td></tr></table>
+
+<table class="menu"><tr>
+<td id="q1" class="on">+ ANIMAL</td>
+<td id="q2">REBANHO</td>
+<td id="q3">MANEJO</td>
+<td id="q4">INFO</td>
+</tr></table>
+
+<div id="cad" class="card"><h3>Cadastrar Animal</h3>
+<input id="brinco" placeholder="BRINCO Ex: 001">
+<input id="nome" placeholder="NOME Ex: Matriz 01">
+<select id="sexo"><option>Femea</option><option>Macho</option></select>
+<label>DATA DE NASCIMENTO:</label><input id="nasc" type="date">
+<label>E PO?</label><select id="po"><option value="Nao">Nao - Comercial</option><option value="Sim">Sim - PO</option></select>
+<label>ORIGEM:</label><select id="origem"><option>Nasceu na Fazenda</option><option>Comprado</option></select>
+<div id="boxCompra" style="display:none;background:#fff3e0;padding:10px;border:2px solid #ff8f00">
+<label>DATA DA COMPRA:</label><input id="dcompra" type="date">
+<label>VALOR DA COMPRA - R$:</label><input id="vcompra" type="number" placeholder="Ex: 850">
+<input id="quem" placeholder="DE QUEM COMPROU?"></div>
+<label>BRINCO DA MAE:</label><input id="mae" placeholder="Ex: 001">
+<label>BRINCO DO PAI:</label><input id="pai" placeholder="Ex: 004">
+<input id="peso" type="number" placeholder="PESO kg">
+<button type="button" id="btnSalvar">SALVAR ANIMAL</button></div>
+
+<div id="lista" class="card" style="display:none"><h3>Rebanho</h3><input id="busca" placeholder="Buscar brinco..."><table class="lista"><tr><th>Brinco</th><th>Nome / PO</th><th>Compra</th><th>Mae / Pai</th></tr><tbody id="tb"></tbody></table><br>
+<button type="button" id="btnExcel" style="background:#1565c0">COPIAR TUDO P/ EXCEL</button></div>
+
+<div id="man" class="card" style="display:none"><h3>Manejo / Vacina / Vermifugo</h3>
+<input id="mbrinco" placeholder="BRINCO DO ANIMAL">
+<label>TIPO:</label><select id="mtipo"><option>Vermifugacao</option><option>Vacina</option><option>Pesagem</option><option>Parto</option><option>Casqueamento</option></select>
+<div id="boxVerm" style="background:#e8f5e9;padding:10px"><label>QUAL VERMIFUGO?</label><select id="verm"><option>Ivomec</option><option>Albendazol</option><option>Closantel</option><option>Levamisol</option><option>Outro</option></select><input id="doseVerm" placeholder="DOSE - Ex: 5ml"></div>
+<div id="boxVac" style="display:none;background:#e3f2fd;padding:10px"><label>QUAL VACINA?</label><select id="vac"><option>Clostridiose</option><option>Raiva</option><option>Ectima</option><option>Foot Rot</option><option>Outra</option></select><input id="doseVac" placeholder="DOSE - Ex: 2ml"></div>
+<label>DATA DO MANEJO:</label><input id="mdata" type="date">
+<label>PROXIMA DOSE:</label><input id="prox" type="date">
+<label>OBSERVACOES:</label><textarea id="mobs" placeholder="Ex: Estava magra..."></textarea>
+<button type="button" id="btnSalvarM">SALVAR MANEJO</button><div id="hist"></div></div>
+
+<div id="save" class="card" style="display:none"><h3>Salvar Informacoes</h3>
+<button type="button" id="btnBackup" style="background:#ff8f00">BAIXAR BACKUP</button>
+<button type="button" id="btnExcel2" style="background:#2e7d32">COPIAR TUDO P/ EXCEL</button>
+<p id="msgSave" style="text-align:center;font-weight:bold;color:green"></p><div id="resumo"></div></div>
+
+<div class="rodape">
+<button type="button" class="btnSave" id="btnRodape">SALVAR ANIMAL</button>
+<button type="button" id="btnNovo">+ ANIMAL</button>
+<div class="limpa"></div>
+</div>
+
+<script>
+var A = [];
+var M = [];
+function el(id){ return document.getElementById(id); }
+function guardar(){ try{ localStorage.setItem('r', JSON.stringify(A)); localStorage.setItem('m', JSON.stringify(M)); }catch(e){} }
+function carregar(){ try{ A = JSON.parse(localStorage.getItem('r') || '[]'); }catch(e){ A = []; } try{ M = JSON.parse(localStorage.getItem('m') || '[]'); }catch(e){ M = []; } }
+function mostraAviso(txt){ var a = el('aviso'); a.style.display = 'block'; a.innerHTML = txt; setTimeout(function(){ a.style.display = 'none'; }, 4000); }
+function mostra(id){
+  el('cad').style.display = 'none'; el('lista').style.display = 'none'; el('man').style.display = 'none'; el('save').style.display = 'none';
+  el(id).style.display = 'block';
+  el('q1').className = ''; el('q2').className = ''; el('q3').className = ''; el('q4').className = '';
+  var btn = el('btnRodape');
+  if(id == 'cad'){ el('q1').className = 'on'; btn.innerHTML = 'SALVAR ANIMAL'; }
+  if(id == 'lista'){ el('q2').className = 'on'; btn.innerHTML = 'SALVAR'; }
+  if(id == 'man'){ el('q3').className = 'on'; btn.innerHTML = 'SALVAR MANEJO'; }
+  if(id == 'save'){ el('q4').className = 'on'; btn.innerHTML = 'SALVAR'; }
+  window.scrollTo(0,0); listar();
+}
+function atualizarSave(){ el('ultimoSave').innerHTML = 'Ultimo salvamento: ' + new Date().toLocaleString(); }
+function salvar(){
+  var brinco = el('brinco').value;
+  brinco = brinco.replace(/ /g, '');
+  if(brinco == ''){ alert('Falta preencher o BRINCO!'); el('brinco').focus(); return; }
+  var o = {};
+  o.b = brinco; o.n = el('nome').value; o.s = el('sexo').value; o.nasc = el('nasc').value; o.po = el('po').value; o.o = el('origem').value; o.dc = el('dcompra').value; o.v = el('vcompra').value; o.q = el('quem').value; o.mae = el('mae').value; o.pai = el('pai').value; o.peso = el('peso').value;
+  A.push(o); guardar(); atualizarSave(); listar();
+  el('brinco').value = ''; el('nome').value = '';
+  mostraAviso('SALVO! Brinco ' + o.b + ' - Total agora: ' + A.length + ' animais');
+}
+function listar(){
+  var f = el('busca').value.toLowerCase();
+  var html = '';
+  var i, a, txt;
+  for(i = 0; i < A.length; i++){
+    a = A[i];
+    txt = (a.b + a.n).toLowerCase();
+    if(txt.indexOf(f) == -1){ continue; }
+    html = html + '<tr><td><b>' + a.b + '</b></td><td>' + a.n + '<br>';
+    if(a.s == 'Femea'){ html = html + 'Femea<br>'; } else { html = html + 'Macho<br>'; }
+    if(a.po == 'Sim'){ html = html + 'PO'; } else { html = html + '- Comercial'; }
+    html = html + '</td><td>';
+    if(a.o == 'Comprado'){ html = html + 'R$ ' + a.v + '<br>' + a.dc; } else { html = html + 'Nasceu aqui'; }
+    html = html + '<br>Nasc: ' + a.nasc + '</td><td>Mae: ' + a.mae + '<br>Pai: ' + a.pai + '</td></tr>';
+  }
+  el('tb').innerHTML = html;
+  el('tot').innerHTML = A.length;
+  var fCount = 0, mCount = 0, poCount = 0, valor = 0, j;
+  for(j = 0; j < A.length; j++){ if(A[j].s == 'Femea'){ fCount++; } if(A[j].s == 'Macho'){ mCount++; } if(A[j].po == 'Sim'){ poCount++; } valor = valor + Number(A[j].v || 0); }
+  el('totF').innerHTML = fCount; el('totM').innerHTML = mCount; el('totPO').innerHTML = poCount; el('totValor').innerHTML = 'R$ ' + valor;
+  var h = '', k, m;
+  for(k = 0; k < M.length; k++){ m = M[k]; h = h + '<div style="border:1px solid #ddd;padding:8px;margin:5px 0">Brinco <b>' + m.b + '</b> - ' + m.t + '<br>'; if(m.t == 'Vermifugacao'){ h = h + m.verm + ' - ' + m.dose; } if(m.t == 'Vacina'){ h = h + m.vac + ' - ' + m.dose; } h = h + '<br>Data: ' + m.d + ' | Proxima: ' + m.prox + '<br>' + m.obs + '</div>'; }
+  if(h == ''){ h = 'Nenhum manejo'; }
+  el('hist').innerHTML = h;
+  el('resumo').innerHTML = '<p>Total: <b>' + A.length + '</b> | Femeas: <b>' + fCount + '</b> | Machos: <b>' + mCount + '</b><br>Manejos: <b>' + M.length + '</b></p>';
+}
+function salvarM(){
+  var tipo = el('mtipo').value;
+  var dose = '';
+  if(tipo == 'Vermifugacao'){ dose = el('doseVerm').value; }
+  if(tipo == 'Vacina'){ dose = el('doseVac').value; }
+  var m = {};
+  m.b = el('mbrinco').value; m.t = tipo; m.verm = el('verm').value; m.vac = el('vac').value; m.dose = dose; m.d = el('mdata').value; m.prox = el('prox').value; m.obs = el('mobs').value;
+  if(m.b == ''){ alert('Falta o brinco'); return; }
+  M.push(m); guardar(); atualizarSave(); listar();
+  el('mbrinco').value = ''; el('mobs').value = '';
+  mostraAviso('MANEJO SALVO! Brinco ' + m.b);
+}
+function copiarExcel(){
+  var t = 'BRINCO;NOME;SEXO;PO;NASC;ORIGEM;VALOR;MAE;PAI\n';
+  var i, a;
+  for(i = 0; i < A.length; i++){ a = A[i]; t = t + a.b + ';' + a.n + ';' + a.s + ';' + a.po + ';' + a.nasc + ';' + a.o + ';' + a.v + ';' + a.mae + ';' + a.pai + '\n'; }
+  try{ window.prompt('Copia tudo e cola no Excel:', t); }catch(e){ alert('COPIADO!'); }
+}
+function baixarBackup(){
+  var dados = JSON.stringify({animais: A, manejos: M});
+  try{ window.prompt('Copia esse backup e guarda:', dados); }catch(e){}
+  alert('BACKUP COPIADO! Cola no bloco de notas e salva.');
+}
+function ligar(id, funcao){ var e = el(id); if(e.addEventListener){ e.addEventListener('click', funcao, false); } else { e.attachEvent('onclick', funcao); } }
+ligar('q1', function(){ mostra('cad'); });
+ligar('q2', function(){ mostra('lista'); });
+ligar('q3', function(){ mostra('man'); });
+ligar('q4', function(){ mostra('save'); });
+ligar('btnSalvar', salvar);
+ligar('btnSalvarM', salvarM);
+ligar('btnRodape', function(){ if(el('cad').style.display != 'none'){ salvar(); } else if(el('man').style.display != 'none'){ salvarM(); } else { alert('SALVO!'); } });
+ligar('btnNovo', function(){ mostra('cad'); });
+ligar('btnExcel', copiarExcel);
+ligar('btnExcel2', copiarExcel);
+ligar('btnBackup', baixarBackup);
+if(el('busca').addEventListener){ el('busca').addEventListener('input', listar, false); }
+if(el('origem').addEventListener){ el('origem').addEventListener('change', function(){ if(this.value == 'Comprado'){ el('boxCompra').style.display = 'block'; } else { el('boxCompra').style.display = 'none'; } }, false); }
+if(el('mtipo').addEventListener){ el('mtipo').addEventListener('change', function(){ var t = this.value; if(t == 'Vermifugacao'){ el('boxVerm').style.display = 'block'; } else { el('boxVerm').style.display = 'none'; } if(t == 'Vacina'){ el('boxVac').style.display = 'block'; } else { el('boxVac').style.display = 'none'; } }, false); }
+carregar();
+listar();
+</script></body></html>
